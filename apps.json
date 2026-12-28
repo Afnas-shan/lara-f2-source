@@ -13,93 +13,93 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "1.1.0",
+          "buildVersion": "1",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.1.0\n\nFinal release: real Terminus runtime merged, PR batch applied, Tweak Loader v1.1.0a,\nand stability/issue fixes. GPL-3.0 Terminus credits/license preserved.\n\n## Highlights\n- **Real Terminus runtime** (`lara/kexploit/terminus_runtime/`, GPL-3.0): HWX layout/\n  template selection, profile target plan, transport pacing/admission/quiesce,\n  host_statistics64 copyout read relay, zero/max/exact ANE-direct write carriers,\n  acknowledged dual-cache bulk RMW session, cleanup/selftest. Se",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0/lara-f2.ipa",
+          "size": 14457497,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.1.0a",
+          "buildVersion": "1",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.1.0a \u2014 ALPHA PRE-RELEASE\n\n**Pre-release / alpha.** App version 1.1.0 (42), tag `v1.1.0a`. This is a milestone\npreview of the Terminus-derived ANE-direct runtime wiring, sealed 18-family template\ncatalog, MTE/wide-VA fallback, and stability fixes. It is NOT yet a fully verified\nstable 1.1.0 release.\n\n## Highlights\n- Added Terminus-derived runtime module (`terminus_backend.{h,m}`, GPL-3.0):\n  ANE-direct mode selection on 42-bit/MTE/redirect geometry, bulk-session bookkeeping\n  using p",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0a/lara-f2.ipa",
+          "size": 12439860,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.40",
+          "buildVersion": "41",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.40\n\nFinal stability sprint: all 18 Terminus template families, MTE ANE-direct fallback\n(no `-14` refusal), RemoteCall inflight/profile offsets, vnode/VFS hardening.\n\n## Changes\n- Bundled all 18 sealed Terminus templates (added read/zero s4/s5/s10 families) and\n  verified manifest size/SHA-256; sealed-template validation now covers all profiles.\n- MTE/42-bit: if socket carrier fails, run validated ANE-direct F2 sel0/23-op\n  read/write models (sealed templates verified) instead of r",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.40/lara-f2.ipa",
+          "size": 12437371,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.39",
+          "buildVersion": "40",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.39\n\nSealed Terminus-style profile/template validation, bundled template catalog,\nprofile-driven RemoteCall offsets, and proper Terminus GPL-3.0 credits/notices.\n\n## Changes\n- Parse new signed-profile blocks (`templates`, `carrier`, `read_relay`, `bulk_read`,\n  `remote_call`) from ios-offsets-db `eeb72393`.\n- Runtime structural invariant validation (template sizes/hashes, host/bulk/trace/scratch\n  geometry, ANE geometry classes, bulk flavor/count/ack offsets, all 31 remote_call\n  o",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.39/lara-f2.ipa",
+          "size": 12407935,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.38",
+          "buildVersion": "39",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.38\n\nMTE/wide-VA PTOV physical-aperture validation and raw alias readback fix (#157).\n\n## Changes\n- PTOV stride validation no longer rejects `virtualStart` values outside the profile's\n  normal kernel-image ranges (e.g. `0xfffffdf000000000` physical-aperture alias on\n  iPhone18,3/24A437); PA alignment/page count still validated.\n- Added `krw_kread64_alias()` raw alias read for the socket marker readback, trying\n  raw/normalized/preserved alias variants; only verified aliases are in",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.38/lara-f2.ipa",
+          "size": 12329139,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.37",
+          "buildVersion": "38",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.37\n\nMTE/wide-VA carrier hardening, RemoteCall profile offsets/safety, template hash binding,\nand removal of the risky MTE degraded ANE fallback.\n\n## Changes\n- **MTE:** removed `gKrwMteDegraded` ANE fallback (fail-closed `-14` with localized status).\n  `krw_user_va_to_pa` tries all pmap root candidates (VA / PTOV PA / PA alias) and both\n  L1 masks (0x3f / 0x7); PTOV stride/alias retries retained; detailed failure logs.\n- **Socket carrier:** socketDebug preflight, close getsockopt +",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.37/lara-f2.ipa",
+          "size": 12329031,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.36",
+          "buildVersion": "37",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.36\n\nMTE/wide-VA socket carrier fix (#157), dirtyZero empty-section fix (PR #162), Unblacklist\nEPERM fix (PR #161), and 3-app bypass xattr validation (PR #160).\n\n## Changes\n- **#157 MTE `-14` / carrier:** wide-VA L1 index now uses 6 bits (`& 0x3f`) for 42-bit\n  profiles; PTOV stride validation skips empty entries; carrier marker readback tries\n  normalized/preserved alias variants; added detailed failure diagnostics. Removed the\n  hard `-14` block: if carrier still fails on MTE, in",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.36/lara-f2.ipa",
+          "size": 12326795,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.35",
+          "buildVersion": "36",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.35\n\niPhone 17/A18 24A437 KASLR/RemoteCall fix (#157), passcode backup directory fix (PR #159),\nand iOS 17+ sbxoverwrite ownership fix (PR #158).\n\n## Changes\n- **#157 iPhone18,3 / 24A437:** profile `slide_leak=lzfse_bvxn` and `slide_pin` are valid\n  and the leak pinned the slide in the log. The real failure was PTOV table layout\n  (`SOCKET_CARRIER setup failed: no PTOV-mapped locked page`) leaving RemoteCall on the\n  slow ANE backend. v1.0.35 validates/selects PTOV entry stride (`0",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.35/lara-f2.ipa",
+          "size": 12326415,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.0.34",
+          "buildVersion": "35",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.0.34\n\nRemoteCall background recovery, MTE hardening, PR #156 font verification fix, and #149\nMTE ANE-DMA safety gate.\n\n## Changes\n- **Background/home RemoteCall recovery:** non-MTE keeps ANE backend alive so carrier\n  resume works after background; MTE keeps carrier active across background; foreground\n  probes `getpid` and rebuilds stale RemoteCall (destroy + cleanup + retry).\n- **MTE/RemoteCall P0:** exact/no-readback writes for TRO/mutex/options/task_exc_guard;\n  per-task refcoun",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.34/lara-f2.ipa",
+          "size": 12323699,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "1.0.33",
           "buildVersion": "34",
           "date": "2026-12-28",
           "localizedDescription": "# lara-f2 v1.0.33\n\nPR integration release: A19 Pro MTE mitigations (#120/#141), system/animation/camera\ntweaks + safe Solarium + SBCustomizer fixes (#119), contributor Tweak Loader / recipe SDK /\nSnowBoard 2.0 compatibility (#130), plus the main-menu button label fix.\n\n## Changes\n- **#141 A19 MTE ANE cleanup:** after the socket carrier becomes active, unload ANE\n  models, close the IOKit connection and release cached ANE client/state.\n- **#120 VFS-only Font Overwrite + label fix:** **Initialize ",
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.33/lara-f2.ipa",
           "size": 12317007,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.31",
-          "buildVersion": "32",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.31\n\nP3 batch: emoji/font overwrite safety (#105), unsupported-build fail-closed (#106),\nGravity Lite iOS 27 live fallback, Cylinder-Reborn honest NOT WORKING labels,\nStatBar/force-quit lifecycle safety (#94), Powercuff safe restore (#99), wide-VA\nRemoteCall pointer equality (#92), 24A446 PTOV table >16 fix (#111), and stale\nnegative profile cache/retry fix (#109).\n\n## Changes\n- **#105 emoji/system-critical font safety:** shared `FontOverwriteSafety` blocks\n  emoji/CoreAddition/Key",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.31/lara-f2.ipa",
-          "size": 11966175,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.30",
-          "buildVersion": "31",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.30\n\nP2 fixes: background/foreground lifecycle freeze (#94), A19 Pro sandbox MTE tag panic\n(#101), beta ANE selector struct-size probe (#100), RemoteCall synthetic-thread exact\nresolution + target-alive fallback (#99/#102), dirtyZero submenu DisclosureGroup\n(#37/#42), Gravity Lite iOS 27 snapshot path, SnowBoard Lite bundled-theme path, plus\nthe Cylinder-Reborn port (embedded Lua 5.5.1, 62 effects, catalog/prefs/preview) with\nfull MIT credits in Settings \u2192 Credits.\n\n## Changes\n- **",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.30/lara-f2.ipa",
-          "size": 11984616,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.29",
-          "buildVersion": "30",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.29\n\nP1 fixes: RemoteCall target-thread selection, native ANE carrier templates for subtypes\n5/6/7/10/11 (fixed h15 symbol grouping), low-hit/wide-VA slide-pin fallback, template\nfallback diagnostics, and P0 lifecycle/NSBar freeze mitigation.\n\n## Changes\n- **RemoteCall init (#51/#67/#74/#92):** stop using the invalid iOS 27 `thread+0x1f0`\n  state slot and stop requiring `machine.kstackptr` (only populated for the on-CPU thread\n  on iOS 27). Prefer active-on-CPU, then live-kstack, t",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.29/lara-f2.ipa",
-          "size": 11656655,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.28",
-          "buildVersion": "29",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.28\n\nCyanide and Fluidity port integration (Home/SpringBoard/Lock Screen, Status/Theming/System,\nTools & JS tweaks, Fluidity animation speed), deduped hubs, credits and license notices.\n\n## Changes\n- Merged four completed port branches on top of v1.0.27 (`390f738`):\n  `port/home` (`83a1676`), `port/status` (`3d9e778`), `port/tools` (`e4afda3`),\n  `port/fluid` (`6730982`), preserving modular per-feature files and `PORT_NOTES.md`\n  (combined notes + credits/license inventory at repo ",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.28/lara-f2.ipa",
-          "size": 10393876,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.27",
-          "buildVersion": "28",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.27\n\nReview fixes for profile request optimization: static 404 fallback, URLCache/ETag\nhandling, and cache-reset/offline behavior.\n\n## Changes\n- **Static 404 now falls back to the Worker once before negative caching**:\n  `runUpdate()` no longer stops on a static-host 404. It tries the next base\n  (`https://lara-f2.pages.dev/v1`); a 200 from the Worker is accepted and cached.\n  Negative caching only happens when **both** static and Worker return 404\n  (`not-found:http-404`). If one ",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.27/lara-f2.ipa",
-          "size": 7155541,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.26",
-          "buildVersion": "27",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.26\n\nProfile request optimization: static hosting, TTL/negative caching, and zero-request startup.\n\n## Changes\n- **Static profile host first**: profile requests now go to\n  `https://lara-f2-profiles.pages.dev/v1` (Cloudflare Pages static site, no\n  Worker invocation). The old `https://lara-f2.pages.dev/v1` Worker is kept\n  only as a fallback when the static host is unavailable (transport error or\n  5xx); ordinary 404s are authoritative and do not trigger a Worker request.\n  Base UR",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.26/lara-f2.ipa",
-          "size": 7154610,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.25",
-          "buildVersion": "26",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.25\n\nWide-VA pointer tag-mode detection for M2/M4 iPad panics (issues #52/#54) and\nLiquid Glass persistence fix (issue #63).\n\n## Changes\n- **Wide-VA pointer tag-mode detection (#52/#54)**: lara now observes plain\n  kernel pointers read during the proc walk to decide whether the wide-VA kernel\n  actually uses top-byte pointer tags. If plain pointers carry non-0xf tag\n  nibbles, tag-preserving behavior is unchanged (iPhone wide-VA). If four plain\n  pointers in a row are canonical wit",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.25/lara-f2.ipa",
-          "size": 7141273,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.24",
-          "buildVersion": "25",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.24\n\nSlide-pin timeout candidate verification (issue #56 comment 8117739802), subtype-6\nh15-template regression fix (issue #31 comment 8117966329), and issue #64 triage.\n\n## Changes\n- **Timeout candidate acceptance with calibration verification (#56)**: at the 35 s\n  slide-pin timeout lara now collects the top up to 4 slides with hits >= 8*min_hits\n  (>= 96) and accepts the best when hits >= 96 and it leads the runner-up by >= 1.5x\n  (no longer requiring 16x dominance or full candi",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.24/lara-f2.ipa",
-          "size": 7141596,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.23",
-          "buildVersion": "24",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.23\n\nNative h15/subtype-6 carrier templates + compiler-clone fallback for issue #60\n(iPhone15,3 / 24A5355q, 27.0 beta1), plus v1.0.22 slide-pin fix for issue #56.\n\n## Changes\n- **Native h15 templates (subtype 6)**: added `f2leak_tpl_h15.hwx` and\n  `leak23_h15.hwx` (294,912 B, HWX subtype 6), generated by compiling the same\n  m22out MLIR model for target h15g with Mac ANECompiler and applying the same\n  F2 op patches as the h17 templates. `krw_load_templates()` selects them when\n  s",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.23/lara-f2.ipa",
-          "size": 7140549,
           "minOSVersion": "27.0"
         }
       ],
