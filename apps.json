@@ -13,6 +13,15 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "2.0.1-terminus",
+          "buildVersion": "2",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v2.0.1-terminus (Terminus-only experimental, off-main)\n\nFixes wide-VA/MTE A19 Pro issues reported on iPhone18,1/24B156 and\niPhone18,3/24A446 (Initialize System kernel tag-check panic in aned /\nAppleH16ANEInterface) and iPhone18,2/24A446 RemoteCall \"Running...\" hang.\nBranch `terminus-only` commit `fe3b0b5`; main/release untouched.\n\n## Fixes\n- Restored Terminus canonical kernel-address validation (profile tag mask +\n  top-band check) so 42-bit physical-aperture aliases (`0xfffffd...`) us",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.1-terminus/lara-f2.ipa",
+          "size": 13109768,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "2.0.0-terminus",
           "buildVersion": "1",
           "date": "2026-12-28",
@@ -91,15 +100,6 @@
           "localizedDescription": "# lara-f2 v1.0.38\n\nMTE/wide-VA PTOV physical-aperture validation and raw alias readback fix (#157).\n\n## Changes\n- PTOV stride validation no longer rejects `virtualStart` values outside the profile's\n  normal kernel-image ranges (e.g. `0xfffffdf000000000` physical-aperture alias on\n  iPhone18,3/24A437); PA alignment/page count still validated.\n- Added `krw_kread64_alias()` raw alias read for the socket marker readback, trying\n  raw/normalized/preserved alias variants; only verified aliases are in",
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.38/lara-f2.ipa",
           "size": 12329139,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.37",
-          "buildVersion": "38",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.37\n\nMTE/wide-VA carrier hardening, RemoteCall profile offsets/safety, template hash binding,\nand removal of the risky MTE degraded ANE fallback.\n\n## Changes\n- **MTE:** removed `gKrwMteDegraded` ANE fallback (fail-closed `-14` with localized status).\n  `krw_user_va_to_pa` tries all pmap root candidates (VA / PTOV PA / PA alias) and both\n  L1 masks (0x3f / 0x7); PTOV stride/alias retries retained; detailed failure logs.\n- **Socket carrier:** socketDebug preflight, close getsockopt +",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.37/lara-f2.ipa",
-          "size": 12329031,
           "minOSVersion": "27.0"
         }
       ],
