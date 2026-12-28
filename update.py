@@ -3,7 +3,7 @@ req=urllib.request.Request("https://api.github.com/repos/Ping-2o/lara-f2/release
 releases=json.load(urllib.request.urlopen(req))
 versions=[]
 for r in releases:
-    if r.get("draft"): continue
+    if r.get("draft") or r.get("prerelease"): continue
     ipa=next((a for a in r["assets"] if a["name"].endswith(".ipa")),None)
     if not ipa: continue
     v=r["tag_name"].lstrip("v")
