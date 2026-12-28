@@ -13,6 +13,15 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "2.0.0-terminus",
+          "buildVersion": "1",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v2.0.0-terminus (Terminus-only experimental, off-main)\n\nExperimental branch `terminus-only` (from main v1.1.3 `389e7ee`, commit `7c00754`).\nMain/release branches are unchanged.\n\n## Highlights\n- Real Terminus runtime (Revealer-team/Terminus `ab98ffe`, GPL-3.0) is the only\n  KRW/primitive/RemoteCall-layout backend, driven exclusively by the signed\n  profile `profile.terminus_port` block (ios-offsets-db `ba8c984a`).\n- Removed legacy F2 KRW read/write/23-op models, legacy lara socket carri",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.0-terminus/lara-f2.ipa",
+          "size": 13108597,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "1.1.3",
           "buildVersion": "4",
           "date": "2026-12-28",
@@ -91,15 +100,6 @@
           "localizedDescription": "# lara-f2 v1.0.37\n\nMTE/wide-VA carrier hardening, RemoteCall profile offsets/safety, template hash binding,\nand removal of the risky MTE degraded ANE fallback.\n\n## Changes\n- **MTE:** removed `gKrwMteDegraded` ANE fallback (fail-closed `-14` with localized status).\n  `krw_user_va_to_pa` tries all pmap root candidates (VA / PTOV PA / PA alias) and both\n  L1 masks (0x3f / 0x7); PTOV stride/alias retries retained; detailed failure logs.\n- **Socket carrier:** socketDebug preflight, close getsockopt +",
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.37/lara-f2.ipa",
           "size": 12329031,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.36",
-          "buildVersion": "37",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.36\n\nMTE/wide-VA socket carrier fix (#157), dirtyZero empty-section fix (PR #162), Unblacklist\nEPERM fix (PR #161), and 3-app bypass xattr validation (PR #160).\n\n## Changes\n- **#157 MTE `-14` / carrier:** wide-VA L1 index now uses 6 bits (`& 0x3f`) for 42-bit\n  profiles; PTOV stride validation skips empty entries; carrier marker readback tries\n  normalized/preserved alias variants; added detailed failure diagnostics. Removed the\n  hard `-14` block: if carrier still fails on MTE, in",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.36/lara-f2.ipa",
-          "size": 12326795,
           "minOSVersion": "27.0"
         }
       ],
