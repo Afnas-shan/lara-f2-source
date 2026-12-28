@@ -56,15 +56,6 @@
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0/lara-f2.ipa",
           "size": 14459089,
           "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.40",
-          "buildVersion": "41",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.40\n\nFinal stability sprint: all 18 Terminus template families, MTE ANE-direct fallback\n(no `-14` refusal), RemoteCall inflight/profile offsets, vnode/VFS hardening.\n\n## Changes\n- Bundled all 18 sealed Terminus templates (added read/zero s4/s5/s10 families) and\n  verified manifest size/SHA-256; sealed-template validation now covers all profiles.\n- MTE/42-bit: if socket carrier fails, run validated ANE-direct F2 sel0/23-op\n  read/write models (sealed templates verified) instead of returning `-14`; localized\n  MTE ANE-direct warning in UI.\n- Profile structural invariants validated at init (templates/carrier/read_relay/\n  bulk_read/remote_call geometry); failure code `-15` with localized status.\n- RemoteCall inflight accounting + profile `remote_call` offsets; retained background\n  health rebuild, excguard restorePending retry, tried-thread blacklist.\n- `vn_childvnode` bounded/cycle-checked; `vfs_overwritebytes` uses `MAP_SHARED`.\n- Terminus GPL-3.0 license/NOTICE and Credits updated.\n- Caveat: full Terminus host_statistics64 read relay / zero-max-exact carriers /\n  acknowledged bulk session remain parsed+validated but not executed; see\n  `slopius/175_final_stability_remotecall.md`.\n- Version 1.0.40 (41). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`; 18 template resources bundled.\n- `-lifetest -lifetestnsbar`: SEALED_TEMPLATE verified, carrier ACTIVE, CONTEXT_VERIFY\n  PASS, RemoteCall synthetic=1, remote getpid=1250, NSBar 1/1/1, DEINIT PASS.\n- `-sysinit`: VFS ready, sbx seed extension `fd=12 errno=0`, xattr verified, rc=0.\n\n## Assets\n- `lara-f2.ipa` \u2014 Release build (unsigned/stripped, 1.0.40 (41)).\n- `lara-f2.ipa.sha256` \u2014 SHA-256\n  `be74a2bd82983c0dcf0918ac021d2798269c94eb3c5ee59dddea1e4e5e48e695`.\n",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.40/lara-f2.ipa",
-          "size": 12437371,
-          "minOSVersion": "27.0"
         }
       ],
       "appPermissions": {
