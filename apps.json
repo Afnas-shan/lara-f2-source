@@ -13,12 +13,39 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "1.1.3",
+          "buildVersion": "4",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.1.3 \u2014 hotfix\n\nHotfix for h12/A13 crash/null guards, MTE selftest panic/slowness, and v1.1.2 release\nasset mismatch.\n\n## Changes\n- `krw_clone_mlir` null/empty guards + `gANEModel` guard in `krw_init_open`; subtype 3\n  tries native h12 then falls back to h17 when legacy h12 artifacts are absent.\n- `krw_selftest` MTE/wide-VA read-only safe mode (2 header reads + timing; skips all\n  destructive scratch writes/latency loops); non-MTE 24A435 keeps full selftest.\n- Re-uploaded correct v1.1",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.3/lara-f2.ipa",
+          "size": 14460744,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.1.2",
+          "buildVersion": "3",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.1.2 \u2014 hotfix\n\nFixes MTE auto-resume/init hang, beta-hybrid Terminus runtime panic, wide-VA sandbox\nseed handle matching, and iOS 27 dirtyZero visibility.\n\n## Changes\n- Terminus runtime profile-safety gate (#199): requires valid sealed templates +\n  read_relay + bulk_read + carrier blocks and nonzero relay/bulk/ack addresses; excludes\n  beta-hybrid (write=93/read=235) and 27.3 fixed geometry from Terminus runtime, using\n  legacy F2 path instead.\n- MTE (#148): automatic RemoteCall for",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.2/lara-f2.ipa",
+          "size": 14460950,
+          "minOSVersion": "27.0"
+        },
+        {
+          "version": "1.1.1",
+          "buildVersion": "2",
+          "date": "2026-12-28",
+          "localizedDescription": "# lara-f2 v1.1.1 \u2014 critical hotfix\n\nHotfix for wide-VA/MTE regressions from v1.1.0 Terminus runtime and h12/h13 family\nselection.\n\n## Changes\n- Restrict real Terminus runtime to 39-bit redirect geometry (and explicit force flags);\n  42-bit wide-VA and MTE targets use the proven v1.0.40 legacy F2 ANE + socket/ANE\n  fallback path (#165 42-bit socket crash, #148 A19 MTE black-screen/reboot, #205 iPad\n  M2 hang).\n- `krw_terminus_socket_eligible` rejects wide-VA/MTE targets (socket carrier is 39-bit\n",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.1/lara-f2.ipa",
+          "size": 14459697,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "1.1.0",
           "buildVersion": "1",
           "date": "2026-12-28",
           "localizedDescription": "# lara-f2 v1.1.0\n\nFinal release: real Terminus runtime merged, PR batch applied, Tweak Loader v1.1.0a,\nand stability/issue fixes. GPL-3.0 Terminus credits/license preserved.\n\n## Highlights\n- **Real Terminus runtime** (`lara/kexploit/terminus_runtime/`, GPL-3.0): HWX layout/\n  template selection, profile target plan, transport pacing/admission/quiesce,\n  host_statistics64 copyout read relay, zero/max/exact ANE-direct write carriers,\n  acknowledged dual-cache bulk RMW session, cleanup/selftest. Se",
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.1.0/lara-f2.ipa",
-          "size": 14457497,
+          "size": 14459089,
           "minOSVersion": "27.0"
         },
         {
@@ -73,33 +100,6 @@
           "localizedDescription": "# lara-f2 v1.0.36\n\nMTE/wide-VA socket carrier fix (#157), dirtyZero empty-section fix (PR #162), Unblacklist\nEPERM fix (PR #161), and 3-app bypass xattr validation (PR #160).\n\n## Changes\n- **#157 MTE `-14` / carrier:** wide-VA L1 index now uses 6 bits (`& 0x3f`) for 42-bit\n  profiles; PTOV stride validation skips empty entries; carrier marker readback tries\n  normalized/preserved alias variants; added detailed failure diagnostics. Removed the\n  hard `-14` block: if carrier still fails on MTE, in",
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.36/lara-f2.ipa",
           "size": 12326795,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.35",
-          "buildVersion": "36",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.35\n\niPhone 17/A18 24A437 KASLR/RemoteCall fix (#157), passcode backup directory fix (PR #159),\nand iOS 17+ sbxoverwrite ownership fix (PR #158).\n\n## Changes\n- **#157 iPhone18,3 / 24A437:** profile `slide_leak=lzfse_bvxn` and `slide_pin` are valid\n  and the leak pinned the slide in the log. The real failure was PTOV table layout\n  (`SOCKET_CARRIER setup failed: no PTOV-mapped locked page`) leaving RemoteCall on the\n  slow ANE backend. v1.0.35 validates/selects PTOV entry stride (`0",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.35/lara-f2.ipa",
-          "size": 12326415,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.34",
-          "buildVersion": "35",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.34\n\nRemoteCall background recovery, MTE hardening, PR #156 font verification fix, and #149\nMTE ANE-DMA safety gate.\n\n## Changes\n- **Background/home RemoteCall recovery:** non-MTE keeps ANE backend alive so carrier\n  resume works after background; MTE keeps carrier active across background; foreground\n  probes `getpid` and rebuilds stale RemoteCall (destroy + cleanup + retry).\n- **MTE/RemoteCall P0:** exact/no-readback writes for TRO/mutex/options/task_exc_guard;\n  per-task refcoun",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.34/lara-f2.ipa",
-          "size": 12323699,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.33",
-          "buildVersion": "34",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.33\n\nPR integration release: A19 Pro MTE mitigations (#120/#141), system/animation/camera\ntweaks + safe Solarium + SBCustomizer fixes (#119), contributor Tweak Loader / recipe SDK /\nSnowBoard 2.0 compatibility (#130), plus the main-menu button label fix.\n\n## Changes\n- **#141 A19 MTE ANE cleanup:** after the socket carrier becomes active, unload ANE\n  models, close the IOKit connection and release cached ANE client/state.\n- **#120 VFS-only Font Overwrite + label fix:** **Initialize ",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.33/lara-f2.ipa",
-          "size": 12317007,
           "minOSVersion": "27.0"
         }
       ],
