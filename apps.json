@@ -2,112 +2,24 @@
   "name": "lara-f2 (auto)",
   "identifier": "com.afnas.lara-f2-source",
   "sourceURL": "https://raw.githubusercontent.com/Afnas-shan/lara-f2-source/main/apps.json",
-  "apps": [
-    {
-      "name": "lara-f2",
-      "bundleIdentifier": "com.example.calk1.lara",
-      "developerName": "Ping-2o",
-      "subtitle": "Auto-updated from GitHub releases",
-      "localizedDescription": "lara-f2, auto-updated hourly from Ping-2o/lara-f2 GitHub releases. Re-sign with your own Apple ID.",
-      "iconURL": "https://github.com/Ping-2o.png",
-      "tintColor": "#30D158",
-      "versions": [
-        {
-          "version": "1.0.31",
-          "buildVersion": "32",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.31\n\nP3 batch: emoji/font overwrite safety (#105), unsupported-build fail-closed (#106),\nGravity Lite iOS 27 live fallback, Cylinder-Reborn honest NOT WORKING labels,\nStatBar/force-quit lifecycle safety (#94), Powercuff safe restore (#99), wide-VA\nRemoteCall pointer equality (#92), 24A446 PTOV table >16 fix (#111), and stale\nnegative profile cache/retry fix (#109).\n\n## Changes\n- **#105 emoji/system-critical font safety:** shared `FontOverwriteSafety` blocks\n  emoji/CoreAddition/Key",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.31/lara-f2.ipa",
-          "size": 11966175,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.30",
-          "buildVersion": "31",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.30\n\nP2 fixes: background/foreground lifecycle freeze (#94), A19 Pro sandbox MTE tag panic\n(#101), beta ANE selector struct-size probe (#100), RemoteCall synthetic-thread exact\nresolution + target-alive fallback (#99/#102), dirtyZero submenu DisclosureGroup\n(#37/#42), Gravity Lite iOS 27 snapshot path, SnowBoard Lite bundled-theme path, plus\nthe Cylinder-Reborn port (embedded Lua 5.5.1, 62 effects, catalog/prefs/preview) with\nfull MIT credits in Settings \u2192 Credits.\n\n## Changes\n- **",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.30/lara-f2.ipa",
-          "size": 11984616,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.29",
-          "buildVersion": "30",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.29\n\nP1 fixes: RemoteCall target-thread selection, native ANE carrier templates for subtypes\n5/6/7/10/11 (fixed h15 symbol grouping), low-hit/wide-VA slide-pin fallback, template\nfallback diagnostics, and P0 lifecycle/NSBar freeze mitigation.\n\n## Changes\n- **RemoteCall init (#51/#67/#74/#92):** stop using the invalid iOS 27 `thread+0x1f0`\n  state slot and stop requiring `machine.kstackptr` (only populated for the on-CPU thread\n  on iOS 27). Prefer active-on-CPU, then live-kstack, t",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.29/lara-f2.ipa",
-          "size": 11656655,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.28",
-          "buildVersion": "29",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.28\n\nCyanide and Fluidity port integration (Home/SpringBoard/Lock Screen, Status/Theming/System,\nTools & JS tweaks, Fluidity animation speed), deduped hubs, credits and license notices.\n\n## Changes\n- Merged four completed port branches on top of v1.0.27 (`390f738`):\n  `port/home` (`83a1676`), `port/status` (`3d9e778`), `port/tools` (`e4afda3`),\n  `port/fluid` (`6730982`), preserving modular per-feature files and `PORT_NOTES.md`\n  (combined notes + credits/license inventory at repo ",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.28/lara-f2.ipa",
-          "size": 10393876,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.27",
-          "buildVersion": "28",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.27\n\nReview fixes for profile request optimization: static 404 fallback, URLCache/ETag\nhandling, and cache-reset/offline behavior.\n\n## Changes\n- **Static 404 now falls back to the Worker once before negative caching**:\n  `runUpdate()` no longer stops on a static-host 404. It tries the next base\n  (`https://lara-f2.pages.dev/v1`); a 200 from the Worker is accepted and cached.\n  Negative caching only happens when **both** static and Worker return 404\n  (`not-found:http-404`). If one ",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.27/lara-f2.ipa",
-          "size": 7155541,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.26",
-          "buildVersion": "27",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.26\n\nProfile request optimization: static hosting, TTL/negative caching, and zero-request startup.\n\n## Changes\n- **Static profile host first**: profile requests now go to\n  `https://lara-f2-profiles.pages.dev/v1` (Cloudflare Pages static site, no\n  Worker invocation). The old `https://lara-f2.pages.dev/v1` Worker is kept\n  only as a fallback when the static host is unavailable (transport error or\n  5xx); ordinary 404s are authoritative and do not trigger a Worker request.\n  Base UR",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.26/lara-f2.ipa",
-          "size": 7154610,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.25",
-          "buildVersion": "26",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.25\n\nWide-VA pointer tag-mode detection for M2/M4 iPad panics (issues #52/#54) and\nLiquid Glass persistence fix (issue #63).\n\n## Changes\n- **Wide-VA pointer tag-mode detection (#52/#54)**: lara now observes plain\n  kernel pointers read during the proc walk to decide whether the wide-VA kernel\n  actually uses top-byte pointer tags. If plain pointers carry non-0xf tag\n  nibbles, tag-preserving behavior is unchanged (iPhone wide-VA). If four plain\n  pointers in a row are canonical wit",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.25/lara-f2.ipa",
-          "size": 7141273,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.24",
-          "buildVersion": "25",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.24\n\nSlide-pin timeout candidate verification (issue #56 comment 8117739802), subtype-6\nh15-template regression fix (issue #31 comment 8117966329), and issue #64 triage.\n\n## Changes\n- **Timeout candidate acceptance with calibration verification (#56)**: at the 35 s\n  slide-pin timeout lara now collects the top up to 4 slides with hits >= 8*min_hits\n  (>= 96) and accepts the best when hits >= 96 and it leads the runner-up by >= 1.5x\n  (no longer requiring 16x dominance or full candi",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.24/lara-f2.ipa",
-          "size": 7141596,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.23",
-          "buildVersion": "24",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.23\n\nNative h15/subtype-6 carrier templates + compiler-clone fallback for issue #60\n(iPhone15,3 / 24A5355q, 27.0 beta1), plus v1.0.22 slide-pin fix for issue #56.\n\n## Changes\n- **Native h15 templates (subtype 6)**: added `f2leak_tpl_h15.hwx` and\n  `leak23_h15.hwx` (294,912 B, HWX subtype 6), generated by compiling the same\n  m22out MLIR model for target h15g with Mac ANECompiler and applying the same\n  F2 op patches as the h17 templates. `krw_load_templates()` selects them when\n  s",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.23/lara-f2.ipa",
-          "size": 7140549,
-          "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.22",
-          "buildVersion": "23",
-          "date": "2026-12-27",
-          "localizedDescription": "# lara-f2 v1.0.22\n\nSlide-pin false-vote fix for issue #56 (iPhone13,4 / 24A5390f, A14/H11 subtype 4).\n\n## Changes\n- **Full low-VA address check in slide-pin voting**: `krw_vote_leak_word()` now requires\n  the leaked qword to match the full low-VA address `candidate_va + slide` (39-bit classic\n  / 42-bit wide, ignoring PAC/MTE top bits), not just the low 36 bits. Previously every\n  qword in leaked pages was voted on low 36 bits only, so arbitrary user/data qwords could\n  align all profile candida",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.22/lara-f2.ipa",
-          "size": 6718187,
-          "minOSVersion": "27.0"
-        }
-      ],
-      "appPermissions": {
-        "entitlements": [],
-        "privacy": {}
-      }
-    }
-  ],
+  "apps": [{
+    "name": "lara-f2",
+    "bundleIdentifier": "com.example.calk1.lara",
+    "developerName": "Ping-2o",
+    "subtitle": "Auto-updated from GitHub releases",
+    "localizedDescription": "lara-f2, auto-updated hourly from Ping-2o/lara-f2 GitHub releases.",
+    "iconURL": "https://raw.githubusercontent.com/Afnas-shan/lara-f2-source/main/icon.png",
+    "tintColor": "#30D158",
+    "versions": [{
+      "version": "1.0.31",
+      "buildVersion": "32",
+      "date": "2026-12-28",
+      "localizedDescription": "Latest release",
+      "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.31/lara-f2.ipa",
+      "size": 11966175,
+      "minOSVersion": "27.0"
+    }],
+    "appPermissions": {"entitlements": [], "privacy": {}}
+  }],
   "news": []
 }
