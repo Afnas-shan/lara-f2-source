@@ -56,15 +56,6 @@
           "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.40/lara-f2.ipa",
           "size": 12437371,
           "minOSVersion": "27.0"
-        },
-        {
-          "version": "1.0.39",
-          "buildVersion": "40",
-          "date": "2026-12-28",
-          "localizedDescription": "# lara-f2 v1.0.39\n\nSealed Terminus-style profile/template validation, bundled template catalog,\nprofile-driven RemoteCall offsets, and proper Terminus GPL-3.0 credits/notices.\n\n## Changes\n- Parse new signed-profile blocks (`templates`, `carrier`, `read_relay`, `bulk_read`,\n  `remote_call`) from ios-offsets-db `eeb72393`.\n- Runtime structural invariant validation (template sizes/hashes, host/bulk/trace/scratch\n  geometry, ANE geometry classes, bulk flavor/count/ack offsets, all 31 remote_call\n  offsets, cpu_pending_ast, thread flags/options) fail-closed with clear log/status.\n- Bundle 12 Terminus `.hwx` templates; verify selected read/write/exact/zero templates\n  against signed profile size+SHA-256 at init (`SEALED_TEMPLATE catalog verified`).\n- RemoteCall/thread.m use profile `remote_call` offsets.\n- Credits/Licenses: added `LICENSE_Terminus_GPL-3.0.txt` and `NOTICE_Terminus.txt`,\n  updated Settings \u2192 Credits for Terminus (0xjohnny and contributors, GPL-3.0) with\n  existing Cyanide/Fluidity/Cylinder notices preserved.\n- Caveat: full Terminus ANE-direct host_statistics64 read relay / zero-max-exact\n  carriers / acknowledged bulk session are not yet executed at runtime; profile blocks\n  are validated and socket/F2 path remains active. See `slopius/174_full_terminus_backend.md`.\n- Version 1.0.39 (40). `darksword`=0, literal `\\n`=0.\n\n## Verification (iPhone 16e 24A435)\n- Release build `** BUILD SUCCEEDED **`; fresh signed profile fetched and validated.\n- `SEALED_TEMPLATE catalog verified`; `-lifetest -lifetestnsbar`: CONTEXT_VERIFY PASS,\n  carrier ACTIVE, RemoteCall synthetic=1, remote getpid=1250, NSBar 1/1/1, DEINIT PASS.\n\n## Assets\n- `lara-f2.ipa` \u2014 Release build (unsigned/stripped, 1.0.39 (40)).\n- `lara-f2.ipa.sha256` \u2014 SHA-256\n  `f6e46328025651f0ce4f486e33229cf72727e848b914964ac7858cd070506662`.\n",
-          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v1.0.39/lara-f2.ipa",
-          "size": 12407935,
-          "minOSVersion": "27.0"
         }
       ],
       "appPermissions": {
