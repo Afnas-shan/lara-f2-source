@@ -13,6 +13,15 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "2.2.6",
+          "buildVersion": "7",
+          "date": "2027-01-02",
+          "localizedDescription": "# lara-f2 v2.2.6\n\nFull release on `main` (not a pre-release). Version 2.2.6, build 62.\n\n## Rollback of the v2.2.3\u2013v2.2.5 MTE regressions\n\nMTE logs showed that KRW worked on v2.2.1/v2.2.2 but regressed after the\nv2.2.3\u2013v2.2.5 lifecycle/suspension changes:\n\n- v2.2.3: `gSockSuspended` read guards broke calibration (`CALIBRATION_FAIL -10`).\n- v2.2.4: calibration fixed, but Terminus socket setup still stopped at\n  `KRW inspecting socket carrier state`.\n- v2.2.5: early pipe-count mitigation before `tr_init()` made the first F2\n  model load crash even earlier.\n\nThis release restores `lara/kexploit/libkrw.m`, `lara/classes/laramgr.swift`\nand `lara/views/app/ContentView.swift` to the **v2.2.2** state (the last build\nwhere MTE KRW initialization was observed working), keeping all v2.2.1/v2.2.2\nfixes (MTE aperture handling, hardware MTE gating, single Terminus socket\ncarrier, H12/A13 legacy mode, clone stability, PTOV cache, sel0 autodetect).\nThe v2.2.3\u2013v2.2.5 changes are dropped, not carried forward.\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.2.6 (62).\n- Built binary markers: fork-branding mentions = 0, literal `\\n` = 0,\n  `darksword` = 0, Tweak Loader = 0, SpringBoard Customizer = 0; 18 sealed\n  Terminus template families; licenses/credits/notices intact.\n- IPA: `lara-f2.ipa` (17 MB), zip integrity OK.\n- No on-device test was run for this release.\n\n## SHA-256\n\n`7c87f73580012b59b5e53fe05485a33b663622f9677225d8eb8e8285cdcbc96f  lara-f2.ipa`\n",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.2.6/lara-f2.ipa",
+          "size": 17650123,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "2.2.5",
           "buildVersion": "6",
           "date": "2027-01-02",
