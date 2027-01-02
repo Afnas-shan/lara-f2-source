@@ -13,6 +13,15 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "2.2.3",
+          "buildVersion": "4",
+          "date": "2027-01-02",
+          "localizedDescription": "# lara-f2 v2.2.3\n\nFull release on `main` (not a pre-release). Version 2.2.3, build 59.\n\n## Highlights\n\n- **Foreground resume race on 42-bit/MTE fixed** \u2014 after background suspension\n  the Terminus runtime is stopped, but `ds_clear_carrier_suspension()` cleared\n  the suspension flag before `ds_resume_carrier()` finished reinitializing the\n  runtime. Operations started during that window fell through `kread64` to the\n  legacy F2 ANE path and failed (e.g. `(sbx) proc_ro invalid`,\n  `(vfs) rootvnode global read failed`, `sandbox escape failed`).\n  - `gSockSuspended` is now cleared only after the Terminus socket carrier is\n    actually active again.\n  - `kread64`/`kwrite64`/exact-write paths fail closed while suspended/resuming\n    and never fall back to legacy F2 on 42-bit/MTE when `gTerminusReady == 0`.\n  - `krw_is_operational()` now requires the Terminus runtime on 42-bit/MTE.\n  - Initialize System / Font Overwrite / Initialize VFS / Escape Sandbox are\n    disabled while `sceneTransitioning`, and `vfsinit`/`sbxescape` guard\n    against starting during a resume.\n- **MTE ANE pipe-count mitigation port resolution fixed** \u2014 `ipc_entry.ie_object`\n  is offset 0 on iOS 27, but `krw_mte_resolve_port_kobject()` treated 0 as\n  missing and always returned 0. Removed that false check; the mitigation now\n  resolves the `ANEDriver` IOUserClient kobject and can patch `pipe_count`\n  (still best-effort if not found).\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.2.3 (59).\n- Built binary markers: fork-branding mentions = 0, literal `\\n` = 0,\n  `darksword` = 0, Tweak Loader = 0, SpringBoard Customizer = 0; 18 sealed\n  Terminus template families; licenses/credits/notices intact.\n- IPA: `lara-f2.ipa` (17 MB), zip integrity OK.\n- No on-device test was run for this release.\n\n## SHA-256\n\n`6b7a86c73150841e139ec88014c31de3c629e462bb330367e7f3be517596670d  lara-f2.ipa`\n",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.2.3/lara-f2.ipa",
+          "size": 17650003,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "2.2.2",
           "buildVersion": "3",
           "date": "2027-01-02",
