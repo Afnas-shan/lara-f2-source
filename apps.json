@@ -13,6 +13,15 @@
       "tintColor": "#30D158",
       "versions": [
         {
+          "version": "2.2.4",
+          "buildVersion": "5",
+          "date": "2027-01-02",
+          "localizedDescription": "# lara-f2 v2.2.4\n\nFull release on `main` (not a pre-release). Version 2.2.4, build 60.\n\n## Highlights\n\n- **Fix stale `gSockSuspended` blocking calibration after background-before-init**\n  \u2014 if the app went inactive/background before `Run Exploit`, `ds_suspend_carrier()`\n  set `gSockSuspended=1` even though no carrier existed. After v2.2.3's fail-closed\n  read guard, `kread64` during calibration returned early (`vf=0x0`), so every\n  attempt ended in `CALIBRATION_FAIL -10` even when the slide pin was correct.\n  - `krw_suspend_carrier()` skips setting suspension when no carrier/runtime is\n    initialized.\n  - `krw_clear_carrier_suspension()` clears a stale flag when nothing is active.\n  - `krw_init()` clears any stale suspension at the start of a foreground run.\n  - The `kread64`/`kwrite64`/exact-write suspension guard only applies once\n    `gInited` is set, so initial calibration still uses the legacy F2 path.\n\n## Verification\n\n- Release `iphoneos` build (unsigned, `lara.xcodeproj`/scheme `lara`):\n  **BUILD SUCCEEDED**, version 2.2.4 (60).\n- Built binary markers: fork-branding mentions = 0, literal `\\n` = 0,\n  `darksword` = 0, Tweak Loader = 0, SpringBoard Customizer = 0; 18 sealed\n  Terminus template families; licenses/credits/notices intact.\n- IPA: `lara-f2.ipa` (17 MB), zip integrity OK.\n- No on-device test was run for this release.\n\n## SHA-256\n\n`9d806afe95c7b4bd9e3cadbe604d580ba11b76300c0eae50635f617154499a93  lara-f2.ipa`\n",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.2.4/lara-f2.ipa",
+          "size": 17649881,
+          "minOSVersion": "27.0"
+        },
+        {
           "version": "2.2.3",
           "buildVersion": "4",
           "date": "2027-01-02",
